@@ -9,7 +9,7 @@ Manage persistent Markdown topic files in `~/Topics/open/` and `~/Topics/archive
 Ensure `~/Topics/open/` and `~/Topics/archive/` exist before operating.
 
 **Rules for every write** (`new`, `save`, `archive`):
-- **Date:** get today's date from `date +%F`; don't rely on your own sense of the date.
+- **Timestamp:** `created`, `updated` and every `## Current Context & Decisions` entry use `YYYY-MM-DD HH:MM +hhmm` local time with offset (e.g. `2026-12-11 17:05 +0000`). Get it from `date '+%F %H:%M %z'`; don't rely on your own sense of the date or time. Leave older date-only values and entries as they are; never invent a time for them.
 - **Agent name:** `<Agent>` below means the agent doing the write, e.g. `Claude Code`, `Antigravity`, `Gemini CLI`, `Claude (web)`, `Gemini (web)`, `ChatGPT (web)`, `Cursor`. Its lowercase kebab-case form (`claude-code`, `antigravity`, `gemini-cli`, `claude-web`, `gemini-web`, `chatgpt-web`, `cursor`) goes in `agents_used`.
 - **Fresh read:** re-read the topic file immediately before editing it. Another agent or the editor may have changed it; merge with what's there, never overwrite it with an older copy.
 - **Concise entries:** keep each `## Current Context & Decisions` bullet to 1–3 sentences (IDs and evidence don't count toward that). Put details behind links rather than nested sub-bullets.
@@ -22,13 +22,13 @@ Parse `$ARGUMENTS` (if empty, default to `list`):
 1. **`list`**
    - Scan `~/Topics/open/*.md`.
    - If none exist, say "No open topics in `~/Topics/open/`."
-   - Otherwise print a concise table with: **Slug** (filename without `.md`), **Updated** date, **Goal**, and the first unchecked item under **Next Steps**.
+   - Otherwise print a concise table with: **Slug** (filename without `.md`), **Updated** (as written in frontmatter), **Goal**, and the first unchecked item under **Next Steps**.
    - When extracting these, ignore everything inside fenced code blocks (```` ``` ```` / ```` ```` ````) and use only the first top-level `## Goal` and `## Next Steps` sections; skip empty items like `- [ ] `.
    - Also mention how many files are currently in `~/Topics/archive/` (e.g., *"3 archived topics in `~/Topics/archive/`"*).
 
 2. **`new <slug>`** (normalize `<slug>` to lowercase kebab-case)
    - Check if `~/Topics/open/<slug>.md` already exists; if so, ask whether to resume it instead.
-   - Read `~/Topics/.skills/topic/template.md` and write `~/Topics/open/<slug>.md` with today's date, a clean Title, the current agent filled in, and the Goal inferred from our conversation (or ask me for the Goal if none is clear yet).
+   - Read `~/Topics/.skills/topic/template.md` and write `~/Topics/open/<slug>.md` with the current timestamp, a clean Title, the current agent filled in, and the Goal inferred from our conversation (or ask me for the Goal if none is clear yet).
    - Confirm creation and ask how we should start.
 
 3. **`resume <slug>`**
@@ -37,15 +37,15 @@ Parse `$ARGUMENTS` (if empty, default to `list`):
 
 4. **`save [slug]`**
    - Identify the active topic file in `~/Topics/open/` (from `[slug]` or the topic discussed in this session).
-   - Update YAML frontmatter: set `updated` to today's date and add the current agent to `agents_used` if not already listed.
-   - Append a dated bullet under `## Current Context & Decisions`:
-     `- YYYY-MM-DD (<Agent>): <concise summary of findings, changes, and decisions>`
+   - Update YAML frontmatter: set `updated` to the current timestamp and add the current agent to `agents_used` if not already listed.
+   - Append a timestamped bullet under `## Current Context & Decisions`:
+     `- YYYY-MM-DD HH:MM +hhmm (<Agent>): <concise summary of findings, changes, and decisions>`
    - Refresh `## Next Steps` (check off completed items, add new ones) and `## Key Files & References`.
 
 5. **`archive <slug>`**
    - Read `~/Topics/open/<slug>.md`.
    - If `## Next Steps` has unchecked (non-empty) items, list them and ask what happened to each: **done** (check it off), **dropped** (note it in the resolution entry), or **moved** to another topic (append it to that topic's `## Next Steps`). Don't archive until every item is accounted for.
-   - Append a final dated resolution entry under `## Current Context & Decisions`, set `status: archived` and `updated` in YAML frontmatter, and move the file to `~/Topics/archive/<slug>.md`.
+   - Append a final timestamped resolution entry under `## Current Context & Decisions`, set `status: archived` and `updated` (current timestamp) in YAML frontmatter, and move the file to `~/Topics/archive/<slug>.md`.
    - Confirm that `<slug>` is archived and out of `~/Topics/open/`.
 
 6. **`delete <slug>`**

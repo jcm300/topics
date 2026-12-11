@@ -1,7 +1,7 @@
 ---
 status: open
-created: YYYY-MM-DD
-updated: YYYY-MM-DD
+created: YYYY-MM-DD HH:MM +hhmm
+updated: YYYY-MM-DD HH:MM +hhmm
 agents_used: [<agent-slug>]
 ---
 
@@ -11,7 +11,7 @@ agents_used: [<agent-slug>]
 <1–2 sentences describing what "done" looks like.>
 
 ## Current Context & Decisions
-- YYYY-MM-DD (<Agent>): Initialized topic.
+- YYYY-MM-DD HH:MM +hhmm (<Agent>): Initialized topic.
 
 ## Next Steps
 - [ ] 
