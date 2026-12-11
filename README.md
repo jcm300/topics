@@ -21,7 +21,7 @@ Plain Markdown files for tracking work and personal topics across AI agents and 
 |---|---|
 | `/topic list` | Table of open topics: slug, updated, goal, next step |
 | `/topic new <slug>` | Create a topic from the template |
-| `/topic resume <slug>` | 3-bullet status: goal, latest decision, next step |
+| `/topic resume <slug>` | 3-bullet status: goal, latest decision, next step; plus the latest session's resume command |
 | `/topic save [slug]` | Add a timestamped decision, refresh Next Steps and references |
 | `/topic archive <slug>` | Account for open Next Steps, add a resolution, move to `archive/` |
 | `/topic delete <slug>` | Delete after one confirmation |
@@ -117,6 +117,7 @@ You can't read or write my files, so:
 - To start or resume a topic, I'll paste or upload its file. Never invent or reconstruct its content.
 - For `new`, `save` or `archive`, reply with the complete updated file in one ````markdown block (four backticks, since topic files contain code blocks), ready to paste over ~/Topics/open/<slug>.md. Keep everything I didn't ask to change exactly as it was.
 - Sign entries as (<Agent>) and add `<agent-slug>` to agents_used.
+- If I give you this chat's URL, list it under `## Sessions` with a one-line summary of what this chat did.
 - You can't check the clock: before `new`, `save` or `archive`, ask me for the current date and time (as `YYYY-MM-DD HH:MM +hhmm`) unless I already gave it.
 - `list` and `delete` don't work here; tell me to run them in a terminal agent (Claude Code, Antigravity or Codex).
 ~~~

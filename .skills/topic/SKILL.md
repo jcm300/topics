@@ -15,6 +15,12 @@ Ensure `~/Topics/open/` and `~/Topics/archive/` exist before operating.
 - **Concise entries:** keep each `## Current Context & Decisions` bullet to 1–3 sentences (IDs and evidence don't count toward that). Put details behind links rather than nested sub-bullets.
 - **Full IDs:** write every identifier (UUIDs, user/transaction/account/request IDs, commit SHAs, ticket numbers) in full and in backticks, every time it appears. Never shorten one to a prefix or with `…`, even on a repeat mention; the next agent has to be able to search for it.
 - **Evidence:** when a bullet says something is confirmed, works, fails, is fixed or is the cause, include what proves it: the IDs involved, the timestamp with timezone, the result seen (status code, error message, log line), and a link to the source (log/trace search, dashboard, PR, CI run, Slack message). If there's no evidence yet, write "unconfirmed" and add a Next Step to verify it.
+- **Sessions:** list the current session under `## Sessions` (add the section at the end if it's missing), one line per session ID:
+  ``- <timestamp> (<Agent>): <one-line summary of what this session did> · `cd <dir> && <resume command>` ``
+  e.g. ``- 2026-12-11 17:30 +0000 (Claude Code): Found the root cause and opened the fix PR · `cd ~/Projects/app && claude --resume 1b2c3d4e-0000-4000-8000-000000000000` ``
+  - Find your own session or conversation ID yourself (from your environment, session folder or context) and use your agent's command to resume it by ID, e.g. `claude --resume <id>`, `agy --conversation <id>`, `codex resume <id>`. `<dir>` is the working directory from `pwd`. Web chats use the chat URL instead, if I've given it.
+  - On later writes in the same session, keep its line and refresh its summary to cover everything the session did.
+  - If you can't find the ID, ask me once or leave the line out; never guess one.
 - **Links:** include full URLs for every referenced PR, Jira/support ticket, Slack thread, Notion/Confluence page, dashboard, etc. whenever possible — both inline in decision bullets and listed under `## Key Files & References`. Write bare IDs (e.g. `#123`, `PROJ-456`) as Markdown links (`[#123](https://github.com/org/repo/pull/123)`). If a URL can't be determined, keep the ID and add it to `## Next Steps` as a link to fill in rather than guessing.
 
 Parse `$ARGUMENTS` (if empty, default to `list`):
@@ -33,7 +39,7 @@ Parse `$ARGUMENTS` (if empty, default to `list`):
 
 3. **`resume <slug>`**
    - Read `~/Topics/open/<slug>.md` (if `<slug>` is omitted or doesn't match exactly, list open files and pick the closest match or ask).
-   - Summarize current status in **3 concise bullets** (Goal, latest decision, immediate Next Step) and ask how to proceed.
+   - Summarize current status in **3 concise bullets** (Goal, latest decision, immediate Next Step); if `## Sessions` has entries, also show the latest one's resume command. Ask how to proceed.
 
 4. **`save [slug]`**
    - Identify the active topic file in `~/Topics/open/` (from `[slug]` or the topic discussed in this session).

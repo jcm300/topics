@@ -18,3 +18,6 @@ agents_used: [<agent-slug>]
 
 ## Key Files & References
 - 
+
+## Sessions
+-
