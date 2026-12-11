@@ -11,7 +11,9 @@ agents_used: [<agent-slug>]
 <1–2 sentences describing what "done" looks like.>
 
 ## Current Context & Decisions
-- YYYY-MM-DD HH:MM +hhmm (<Agent>): Initialized topic.
+
+### YYYY-MM-DD
+- **HH:MM +hhmm · <Agent>:** Initialized topic.
 
 ## Next Steps
 - [ ] 
@@ -20,4 +22,5 @@ agents_used: [<agent-slug>]
 - 
 
 ## Sessions
--
+- **YYYY-MM-DD HH:MM +hhmm · <Agent>:** Created this topic.
+  - Resume: `cd <dir> && <resume command>`

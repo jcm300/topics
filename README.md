@@ -116,7 +116,7 @@ You help me maintain topic files. Follow the attached SKILL.md exactly; new topi
 You can't read or write my files, so:
 - To start or resume a topic, I'll paste or upload its file. Never invent or reconstruct its content.
 - For `new`, `save` or `archive`, reply with the complete updated file in one ````markdown block (four backticks, since topic files contain code blocks), ready to paste over ~/Topics/open/<slug>.md. Keep everything I didn't ask to change exactly as it was.
-- Sign entries as (<Agent>) and add `<agent-slug>` to agents_used.
+- Sign entries and sessions as `<Agent>` and add `<agent-slug>` to agents_used.
 - If I give you this chat's URL, list it under `## Sessions` with a one-line summary of what this chat did.
 - You can't check the clock: before `new`, `save` or `archive`, ask me for the current date and time (as `YYYY-MM-DD HH:MM +hhmm`) unless I already gave it.
 - `list` and `delete` don't work here; tell me to run them in a terminal agent (Claude Code, Antigravity or Codex).
