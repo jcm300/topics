@@ -1,0 +1,8 @@
+# Topics are per machine and never leave it.
+open/
+archive/
+
+.DS_Store
+
+# The global gitignore skips .vscode; this repo ships its settings.
+!.vscode/

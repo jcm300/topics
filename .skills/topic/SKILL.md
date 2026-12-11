@@ -1,0 +1,53 @@
+---
+name: topic
+description: Track, resume, update, archive, or delete persistent multi-session work and personal topics stored as Markdown files in ~/Topics/. Use when the user types /topic or asks to list open topics, start a new topic, resume an ongoing topic, save progress, or mark a topic resolved/done.
+argument-hint: "[list | new <slug> | resume <slug> | save [slug] | archive <slug> | delete <slug>]"
+allowed-tools: Read, Write, Edit, Glob, Bash
+---
+
+Manage persistent Markdown topic files in `~/Topics/open/` and `~/Topics/archive/`.
+Ensure `~/Topics/open/` and `~/Topics/archive/` exist before operating.
+
+**Rules for every write** (`new`, `save`, `archive`):
+- **Date:** get today's date from `date +%F`; don't rely on your own sense of the date.
+- **Agent name:** `<Agent>` below means the agent doing the write, e.g. `Claude Code`, `Antigravity`, `Gemini CLI`, `Claude (web)`, `Gemini (web)`, `ChatGPT (web)`, `Cursor`. Its lowercase kebab-case form (`claude-code`, `antigravity`, `gemini-cli`, `claude-web`, `gemini-web`, `chatgpt-web`, `cursor`) goes in `agents_used`.
+- **Fresh read:** re-read the topic file immediately before editing it. Another agent or the editor may have changed it; merge with what's there, never overwrite it with an older copy.
+- **Concise entries:** keep each `## Current Context & Decisions` bullet to 1–3 sentences. Put details behind links rather than nested sub-bullets.
+- **Links:** include full URLs for every referenced PR, Jira/support ticket, Slack thread, Notion/Confluence page, dashboard, etc. whenever possible — both inline in decision bullets and listed under `## Key Files & References`. Write bare IDs (e.g. `#123`, `PROJ-456`) as Markdown links (`[#123](https://github.com/org/repo/pull/123)`). If a URL can't be determined, keep the ID and add it to `## Next Steps` as a link to fill in rather than guessing.
+
+Parse `$ARGUMENTS` (if empty, default to `list`):
+
+1. **`list`**
+   - Scan `~/Topics/open/*.md`.
+   - If none exist, say "No open topics in `~/Topics/open/`."
+   - Otherwise print a concise table with: **Slug** (filename without `.md`), **Updated** date, **Goal**, and the first unchecked item under **Next Steps**.
+   - When extracting these, ignore everything inside fenced code blocks (```` ``` ```` / ```` ```` ````) and use only the first top-level `## Goal` and `## Next Steps` sections; skip empty items like `- [ ] `.
+   - Also mention how many files are currently in `~/Topics/archive/` (e.g., *"3 archived topics in `~/Topics/archive/`"*).
+
+2. **`new <slug>`** (normalize `<slug>` to lowercase kebab-case)
+   - Check if `~/Topics/open/<slug>.md` already exists; if so, ask whether to resume it instead.
+   - Read `~/Topics/.skills/topic/template.md` and write `~/Topics/open/<slug>.md` with today's date, a clean Title, the current agent filled in, and the Goal inferred from our conversation (or ask me for the Goal if none is clear yet).
+   - Confirm creation and ask how we should start.
+
+3. **`resume <slug>`**
+   - Read `~/Topics/open/<slug>.md` (if `<slug>` is omitted or doesn't match exactly, list open files and pick the closest match or ask).
+   - Summarize current status in **3 concise bullets** (Goal, latest decision, immediate Next Step) and ask how to proceed.
+
+4. **`save [slug]`**
+   - Identify the active topic file in `~/Topics/open/` (from `[slug]` or the topic discussed in this session).
+   - Update YAML frontmatter: set `updated` to today's date and add the current agent to `agents_used` if not already listed.
+   - Append a dated bullet under `## Current Context & Decisions`:
+     `- YYYY-MM-DD (<Agent>): <concise summary of findings, changes, and decisions>`
+   - Refresh `## Next Steps` (check off completed items, add new ones) and `## Key Files & References`.
+
+5. **`archive <slug>`**
+   - Read `~/Topics/open/<slug>.md`.
+   - If `## Next Steps` has unchecked (non-empty) items, list them and ask what happened to each: **done** (check it off), **dropped** (note it in the resolution entry), or **moved** to another topic (append it to that topic's `## Next Steps`). Don't archive until every item is accounted for.
+   - Append a final dated resolution entry under `## Current Context & Decisions`, set `status: archived` and `updated` in YAML frontmatter, and move the file to `~/Topics/archive/<slug>.md`.
+   - Confirm that `<slug>` is archived and out of `~/Topics/open/`.
+
+6. **`delete <slug>`**
+   - Look for `<slug>.md` in `~/Topics/open/` first, then `~/Topics/archive/`.
+   - If found in both, ask whether to delete the open copy, the archived copy, or both.
+   - If `<slug>` is `archive` or `archived`, list all files in `~/Topics/archive/` and ask to confirm purging all archived topics.
+   - Show the exact file path(s) to be removed and ask me to confirm once before deleting.
